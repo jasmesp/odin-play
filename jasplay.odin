@@ -31,7 +31,16 @@ main :: proc() {
 		idx_ptr^ += 1
 	}
 	fmt.println("from array: ", string(concatty[:]))
+	fmt.println("ptr address:", &concatarr_index, "stored value:", concatarr_index, "ptr itself lives at address:", &idx_ptr)
 	
 
 }
 
+// outputs: 
+// ➜  odin-play git:(master) ✗ odin run jasplay.odin -file
+// Karina is cool.
+
+// So is Minjeong! Don't forget how cool Ning is...
+// 47
+// from array:  So is Minjeong!Don't forget how cool Ning is...
+// ptr address: 0x7FFFD12BFDB0 stored value: 47 ptr itself lives at address: 0x7FFFD12BFDA8
