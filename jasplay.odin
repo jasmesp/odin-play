@@ -14,6 +14,7 @@ main :: proc() {
 	concatty: [47]byte
 	len_concatty: int = 47
 	concatarr_index: int = 0
+	no_clone_needed: int = concatarr_index;
 	idx_ptr := &concatarr_index
 	// for i := 0; i < len(x); i += 1 {
 	// 	concatty[i] = x[i]
@@ -31,7 +32,7 @@ main :: proc() {
 		idx_ptr^ += 1
 	}
 	fmt.println("from array: ", string(concatty[:]))
-	fmt.println("ptr address:", &concatarr_index, "stored value:", concatarr_index, "ptr itself lives at address:", &idx_ptr)
+	fmt.println("ptr address:", &concatarr_index, "stored value:", concatarr_index, "ptr itself lives at address:", &idx_ptr, "and has value", idx_ptr^, "no_clone_needed:", no_clone_needed)
 	
 
 }
@@ -43,4 +44,4 @@ main :: proc() {
 // So is Minjeong! Don't forget how cool Ning is...
 // 47
 // from array:  So is Minjeong!Don't forget how cool Ning is...
-// ptr address: 0x7FFFD12BFDB0 stored value: 47 ptr itself lives at address: 0x7FFFD12BFDA8
+// ptr address: 0x7FFC3BA7BC30 stored value: 47 ptr itself lives at address: 0x7FFC3BA7BC20 and has value 47 no_clone_needed: 0
