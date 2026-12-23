@@ -1,9 +1,8 @@
 package main
 
 import "core:fmt"
-import "core:sys/windows"
-import "vendor:glfw"
-
+import "vendor:microui"
+import rl "vendor:raylib"
 
 main :: proc() {
 	fmt.println("Karina is cool.\n")
@@ -67,19 +66,24 @@ main :: proc() {
 }
 
 guiExperiment :: proc() {
-	if glfw.Init() != glfw.TRUE {
-		return
-	}
-	defer glfw.Terminate()
-	window := glfw.CreateWindow(300, 200, "Hello, Karina!", nil, nil)
-	if window != nil {
-		glfw.MakeContextCurrent(window)
-		for !glfw.WindowShouldClose(window) {
-			glfw.PollEvents()
-			glfw.SwapBuffers(window)
-		}
+
+
+
+
+	rl.InitWindow(300, 150, "Aespa")
+	defer rl.CloseWindow()
+
+	for !rl.WindowShouldClose() {
+		rl.BeginDrawing()
+		rl.ClearBackground(rl.RAYWHITE)
+		rl.DrawText("WE ARE THE", 130, 65, 20, rl.BLACK)
+		rl.EndDrawing()
 	}
 }
+
+		
+	
+
 
 
 // ➜  odin-play git:(master) ✗ odin run jasplay.odin -file
