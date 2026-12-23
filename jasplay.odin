@@ -1,9 +1,8 @@
 package main
 
+import "core:fmt"
 import "core:sys/windows"
-		import "core:fmt"
-import "vendor:microui"
-
+import "vendor:glfw"
 
 
 main :: proc() {
@@ -21,8 +20,17 @@ main :: proc() {
 	original_karinas: string = "One is plenty. Original.\n"
 	so_many_karinas: string = original_karinas
 	pointing_is_rude := &original_karinas
-	pointing_is_rude^ = "She's used to being pointed at.";
-	fmt.println("original_karinas:", original_karinas,  "so_many_karinas:", so_many_karinas, "original_karinas after pointing:", original_karinas, "pointing_is_rude:", pointing_is_rude^,)
+	pointing_is_rude^ = "She's used to being pointed at."
+	fmt.println(
+		"original_karinas:",
+		original_karinas,
+		"so_many_karinas:",
+		so_many_karinas,
+		"original_karinas after pointing:",
+		original_karinas,
+		"pointing_is_rude:",
+		pointing_is_rude^,
+	)
 	// runtimeconcat: string = string(x) + string(y);
 
 
@@ -55,17 +63,23 @@ main :: proc() {
 		"no_clone_needed:",
 		no_clone_needed,
 	)
-guiExperiment();
+	guiExperiment()
 }
 
 guiExperiment :: proc() {
-	ctx := new(microui.Context)
-	microui.init(ctx)
-	if microui.begin_window(ctx, "Hello, Karina!", {100, 100, 300, 200}) {
-		microui.end_window(ctx)
+	if glfw.Init() != glfw.TRUE {
+		return
+	}
+	defer glfw.Terminate()
+	window := glfw.CreateWindow(300, 200, "Hello, Karina!", nil, nil)
+	if window != nil {
+		glfw.MakeContextCurrent(window)
+		for !glfw.WindowShouldClose(window) {
+			glfw.PollEvents()
+			glfw.SwapBuffers(window)
+		}
 	}
 }
-
 
 
 // ➜  odin-play git:(master) ✗ odin run jasplay.odin -file
